@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ich bin ein unkreativer Hurensohn</title>
+<meta name="description" content="Dir wurde dieser Link geschickt? Tja.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --fg: #e8e8e8;
+  --fg-dim: #666;
+  --accent: #ff2d2d;
+  --accent-glow: rgba(255, 45, 45, 0.3);
+  --surface: #141414;
+  --font-display: 'Space Mono', monospace;
+  --font-body: 'Instrument Sans', sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+body { min-height: 100vh; overflow-x: hidden; }
+</style>
+
+<!-- HERO -->
+<style>
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--accent-glow) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(255,45,45,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-pre {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeDown 0.8s ease-out both;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  max-width: 14ch;
+  text-wrap: balance;
+  animation: fadeUp 0.8s 0.2s ease-out both;
+}
+.hero-title .accent { color: var(--accent); }
+.hero-title .line-two { display: block; text-align: center; }
+.hero-title .rotate-word { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; }
+.hero-title .rotate-word .rw-inner { display: inline-block; white-space: nowrap; }
+@keyframes slideIn {
+  0% { transform: translateY(100%); opacity: 0; }
+  12% { transform: translateY(0); opacity: 1; }
+  88% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--fg-dim);
+  margin-top: 1.5rem;
+  max-width: 40ch;
+  line-height: 1.5;
+  animation: fadeUp 0.8s 0.5s ease-out both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  letter-spacing: 0.15em;
+  animation: fadeUp 0.8s 1s ease-out both, bounce 2s 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="hero-pre">Dir wurde dieser Link geschickt?<br>Dann will dir jemand sagen:</p>
+  <h1 class="hero-title">Du bist ein <span class="accent">unkreativer</span> <span class="line-two"><span class="rotate-word" id="rotator"><span class="rw-inner">Hurensohn</span></span></span></h1>
+  <p class="hero-sub">Jemand aus dem Fandom findet, dass du mit deiner &bdquo;KI-Kunst&ldquo; ziemlich peinlich unterwegs bist.</p>
+  <span class="scroll-hint">&darr; Scroll f&uuml;r die Diagnose &darr;</span>
+</section>
+
+<!-- DIAGNOSIS -->
+<style>
+.section-header {
+  font-family: var(--font-display);
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.card-stack { display: flex; flex-direction: column; gap: 1.25rem; max-width: 580px; width: 100%; }
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.card-num { font-family: var(--font-display); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+.card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; }
+.card-text { color: var(--fg-dim); font-size: 0.95rem; line-height: 1.55; }
+</style>
+
+<section style="padding:6rem 1.5rem;display:flex;flex-direction:column;align-items:center">
+  <p class="section-header">// Klinische Diagnose</p>
+  <div class="card-stack">
+    <div class="card">
+      <p class="card-num">SYMPTOM 01</p>
+      <p class="card-title">Promptus Fursona-icus</p>
+      <p class="card-text">Du tippst &bdquo;cute fluffy fox fursona, detailed fur, anime eyes&ldquo; in Midjourney und nennst das dein OC-Design. Das ist nicht dein OC. Das ist der Output eines Textfeldes.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">SYMPTOM 02</p>
+      <p class="card-title">Ref-Sheet-Schwindel</p>
+      <p class="card-text">Dein Ref Sheet hat auf jeder Seite andere Markierungen, die Pfoten haben sieben Zehen und der Schwanz wechselt zwischen Bildern die Farbe. Aber klar, &bdquo;ist halt mein Style&ldquo;.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">SYMPTOM 03</p>
+      <p class="card-title">Commission-Klau Syndrom</p>
+      <p class="card-text">Echte Furry-Artists sitzen Stunden an einer Commission f&uuml;r 30&euro;. Du generierst in 10 Sekunden was und bietest es auf FA als &bdquo;Commission&ldquo; an. Du klaust nicht nur den Style &mdash; du klaust den Lebensunterhalt.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">SYMPTOM 04</p>
+      <p class="card-title">Popufur-Delusion</p>
+      <p class="card-text">Du postest t&auml;glich drei KI-Bilder auf Twitter, farmst Likes von Leuten die den Unterschied nicht sehen, und denkst du bist jetzt Popufur. Bruder, du bist Popupeinlich.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">SYMPTOM 05</p>
+      <p class="card-title">Adoptable-Betrug</p>
+      <p class="card-text">Du generierst 50 generische Caniden mit leicht unterschiedlichen Farben und verkaufst die als &bdquo;Adoptables&ldquo;. Das sind keine Adoptables. Das ist Massentierhaltung mit Extra-Schritten.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">SYMPTOM 06</p>
+      <p class="card-title">Badge-Bl&auml;hung</p>
+      <p class="card-text">Du l&auml;sst dir einen KI-generierten Conbadge drucken und l&auml;ufst damit auf der Con rum. Jeder echte Artist am Dealers Den stirbt innerlich, wenn er das sieht.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HALL OF SHAME -->
+<style>
+.quote-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 580px; width: 100%; }
+@media (min-width: 500px) { .quote-grid { grid-template-columns: 1fr 1fr; } }
+.quote-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+}
+.quote-card::before {
+  content: '\201E';
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  opacity: 0.3;
+  position: absolute;
+  top: 0.25rem;
+  left: 0.75rem;
+  line-height: 1;
+}
+.quote-text { font-style: italic; font-size: 0.9rem; color: var(--fg); line-height: 1.5; padding-top: 0.75rem; }
+.quote-label { font-family: var(--font-display); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.75rem; }
+</style>
+
+<section style="padding:5rem 1.5rem;display:flex;flex-direction:column;align-items:center">
+  <p class="section-header">// Dinge die KI-&bdquo;K&uuml;nstler&ldquo; sagen</p>
+  <div class="quote-grid">
+    <div class="quote-card">
+      <p class="quote-text">KI ist doch nur ein Werkzeug, wie ein Pinsel!</p>
+      <p class="quote-label">&mdash; Hat noch nie einen Pinsel gehalten</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">Ich hab den Prompt geschrieben, also ist es meine Kunst.</p>
+      <p class="quote-label">&mdash; Hat 4 W&ouml;rter getippt</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">In 5 Jahren sind alle K&uuml;nstler &uuml;berfl&uuml;ssig.</p>
+      <p class="quote-label">&mdash; Kann kein Strichm&auml;nnchen zeichnen</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">Das ist halt die Zukunft, wer sich nicht anpasst ist selbst schuld.</p>
+      <p class="quote-label">&mdash; Adaptiert nur die Arbeit anderer</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">Ich curate und editiere die Outputs ja noch!</p>
+      <p class="quote-label">&mdash; Dreht am Kontrast-Regler</p>
+    </div>
+    <div class="quote-card">
+      <p class="quote-text">Fotografie wurde fr&uuml;her auch nicht als Kunst anerkannt!!</p>
+      <p class="quote-label">&mdash; Hat auf &bdquo;Generate&ldquo; geklickt</p>
+    </div>
+  </div>
+</section>
+
+<!-- SELBSTTEST -->
+<style>
+.test-box {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+}
+.selftest-sub { color: var(--fg-dim); font-size: 0.9rem; margin-bottom: 2rem; text-align: center; }
+.test-item {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer; user-select: none;
+}
+.test-item:last-child { border-bottom: none; }
+.test-check {
+  width: 20px; height: 20px;
+  border: 2px solid var(--fg-dim);
+  border-radius: 3px; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  font-size: 0.7rem;
+}
+.test-item.checked .test-check { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.test-label { font-size: 0.9rem; color: var(--fg-dim); line-height: 1.4; transition: color 0.2s; }
+.test-item.checked .test-label { color: var(--fg); }
+.test-btn {
+  margin-top: 1.5rem; width: 100%;
+  font-family: var(--font-display); font-size: 0.8rem;
+  color: var(--bg); background: var(--accent); border: none;
+  padding: 0.85rem 1.5rem; border-radius: 4px;
+  cursor: pointer; letter-spacing: 0.1em; transition: opacity 0.2s;
+}
+.test-btn:hover { opacity: 0.85; }
+.test-result {
+  margin-top: 1.25rem;
+  font-family: var(--font-display); font-size: 0.85rem;
+  text-align: center; line-height: 1.6; display: none;
+}
+.test-result.show { display: block; }
+.test-result .big { font-size: 1.3rem; color: var(--accent); font-weight: 700; display: block; margin-bottom: 0.25rem; }
+</style>
+
+<section style="padding:5rem 1.5rem;display:flex;flex-direction:column;align-items:center">
+  <p class="section-header">// Selbsttest</p>
+  <p class="selftest-sub">Nicht sicher ob du gemeint bist? Finde es heraus.</p>
+  <div class="test-box">
+    <div class="test-item" onclick="toggleCheck(this)">
+      <div class="test-check"></div>
+      <span class="test-label">Ich habe schon mal ein KI-Bild als mein eigenes gepostet</span>
+    </div>
+    <div class="test-item" onclick="toggleCheck(this)">
+      <div class="test-check"></div>
+      <span class="test-label">In meiner Bio steht &bdquo;Artist&ldquo; oder &bdquo;Digital Creator&ldquo;</span>
+    </div>
+    <div class="test-item" onclick="toggleCheck(this)">
+      <div class="test-check"></div>
+      <span class="test-label">Ich habe f&uuml;r KI-generierte Bilder schon Geld verlangt</span>
+    </div>
+    <div class="test-item" onclick="toggleCheck(this)">
+      <div class="test-check"></div>
+      <span class="test-label">Ich finde Prompts schreiben ist genauso kreativ wie zeichnen</span>
+    </div>
+    <div class="test-item" onclick="toggleCheck(this)">
+      <div class="test-check"></div>
+      <span class="test-label">Mein Ref Sheet wurde von einer KI generiert</span>
+    </div>
+    <button class="test-btn" onclick="showResult()">Auswerten</button>
+    <div class="test-result" id="testResult"></div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<style>
+.verdict {
+  padding: 5rem 1.5rem 2rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.verdict-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--accent); color: var(--bg);
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.5rem 1.25rem; border-radius: 2px; margin-bottom: 2rem;
+}
+.verdict-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 2.2rem);
+  font-weight: 700; max-width: 22ch; line-height: 1.3; text-wrap: balance;
+}
+.verdict-sub {
+  margin-top: 1.25rem; color: var(--fg-dim);
+  font-size: 1rem; line-height: 1.6; max-width: 44ch;
+}
+</style>
+
+<section class="verdict">
+  <div class="verdict-badge">&#9888; Offizielles Urteil</div>
+  <p class="verdict-text">Lern zeichnen. Oder lass es. Aber h&ouml;r auf, so zu tun, als w&auml;rst du kreativ.</p>
+  <p class="verdict-sub">Das Furry-Fandom lebt von seinen Artists. Wer KI-Bilder als eigene Kunst ausgibt, verarscht die Community und schadet den Leuten, die wirklich zeichnen k&ouml;nnen.</p>
+</section>
+
+<!-- SHARE -->
+<style>
+.share { padding: 2rem 1.5rem 3rem; display: flex; flex-direction: column; align-items: center; }
+.share-counter {
+  font-family: var(--font-display); font-size: 0.7rem;
+  color: var(--fg-dim); letter-spacing: 0.15em;
+  margin-bottom: 1.5rem; text-align: center;
+}
+.share-counter .count {
+  font-size: 1.4rem; color: var(--accent); font-weight: 700;
+  display: block; margin-bottom: 0.25rem; font-variant-numeric: tabular-nums;
+}
+.share-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.share-btn {
+  font-family: var(--font-display); font-size: 0.75rem;
+  letter-spacing: 0.05em; padding: 0.7rem 1.25rem;
+  border-radius: 4px; border: 1px solid rgba(255,255,255,0.12);
+  background: var(--surface); color: var(--fg);
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.share-btn:hover { border-color: var(--accent); background: rgba(255,45,45,0.08); }
+.share-btn.wa { border-color: #25d366; }
+.share-btn.wa:hover { background: rgba(37,211,102,0.1); }
+.share-btn.tg { border-color: #26a5e4; }
+.share-btn.tg:hover { background: rgba(38,165,228,0.1); }
+.share-btn.tw { border-color: #fff; }
+.share-btn.tw:hover { background: rgba(255,255,255,0.06); }
+.share-btn.cp { border-color: var(--accent); }
+.share-btn.cp:hover { background: rgba(255,45,45,0.1); }
+</style>
+
+<section class="share">
+  <div class="share-counter">
+    <span class="count" id="shareCount">&hellip;</span>
+    MAL VERSCHICKT
+  </div>
+  <div class="share-row">
+    <a class="share-btn wa" href="https://wa.me/?text=https%3A%2F%2Fichbineinunkreativerhurensohn.de" target="_blank" rel="noopener" onclick="bumpCount()">WhatsApp</a>
+    <a class="share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fichbineinunkreativerhurensohn.de&text=Schau%20mal%20was%20ich%20f%C3%BCr%20dich%20gefunden%20hab" target="_blank" rel="noopener" onclick="bumpCount()">Telegram</a>
+    <a class="share-btn tw" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fichbineinunkreativerhurensohn.de&text=F%C3%BCr%20alle%20KI-%22K%C3%BCnstler%22%20im%20Fandom" target="_blank" rel="noopener" onclick="bumpCount()">Twitter / X</a>
+    <button class="share-btn cp" onclick="copyLink()">Link kopieren</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+.footer {
+  padding: 3rem 1.5rem 2rem; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-text {
+  font-family: var(--font-display); font-size: 0.65rem;
+  color: var(--fg-dim); letter-spacing: 0.15em; line-height: 2;
+}
+.footer-domain { color: var(--accent); font-weight: 700; }
+</style>
+
+<footer class="footer">
+  <p class="footer-text">
+    <span class="footer-domain">ichbineinunkreativerhurensohn.de</span><br>
+    Ein Service f&uuml;r alle im Fandom, die genug von Fake-Artists haben.<br>
+    &copy; Kein Copyright &mdash; genau wie deine &bdquo;Kunst&ldquo;.<br>
+    Ein Service von @laszlow.off :3
+  </p>
+</footer>
+
+<script>
+// Word rotator
+(function(){
+  var words = ['Hurensohn','Promptaffe','Blender','Hochstapler','Pfuscher','Faker','Wannabe','Schwindler','Stümper'];
+  var el = document.getElementById('rotator');
+  var i = 0;
+  var dur = 4000;
+  function show() {
+    var inner = el.querySelector('.rw-inner');
+    inner.textContent = words[i];
+    inner.style.animation = 'none';
+    inner.offsetHeight;
+    inner.style.animation = 'slideIn ' + dur + 'ms cubic-bezier(0.22,1,0.36,1) both';
+    i = (i + 1) % words.length;
+  }
+  show();
+  setInterval(show, dur);
+})();
+
+// ---- Real persistent counter via countapi.mileshilliard.com ----
+var COUNTER_API = 'https://countapi.mileshilliard.com/api/v1';
+var COUNTER_KEY = 'ichbineinunkreativerhurensohn-shares';
+var shareCountEl = document.getElementById('shareCount');
+var localCount = 0;
+
+function fmt(n) { return n.toLocaleString('de-DE'); }
+
+// Load current count on page load
+(function initCounter() {
+  fetch(COUNTER_API + '/get/' + COUNTER_KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      localCount = data.count || 0;
+      shareCountEl.textContent = fmt(localCount);
+    })
+    .catch(function() {
+      // Fallback if API is down
+      var days = Math.floor((Date.now() - new Date('2024-06-01').getTime()) / 86400000);
+      localCount = 8420 + days * 17;
+      shareCountEl.textContent = fmt(localCount);
+    });
+})();
+
+function bumpCount() {
+  // Optimistically update UI
+  localCount++;
+  shareCountEl.textContent = fmt(localCount);
+  // Hit the API to persist (+1)
+  fetch(COUNTER_API + '/hit/' + COUNTER_KEY).catch(function(){});
+}
+
+function copyLink() {
+  var url = 'https://ichbineinunkreativerhurensohn.de';
+  navigator.clipboard.writeText(url).then(function(){
+    var btn = document.querySelector('.share-btn.cp');
+    var orig = btn.textContent;
+    btn.textContent = '✓ Kopiert!';
+    btn.style.background = 'var(--accent)';
+    btn.style.color = 'var(--bg)';
+    setTimeout(function(){ btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  }).catch(function(){});
+  bumpCount();
+}
+
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  var check = item.querySelector('.test-check');
+  check.textContent = item.classList.contains('checked') ? '✓' : '';
+}
+
+function showResult() {
+  var checked = document.querySelectorAll('.test-item.checked').length;
+  var el = document.getElementById('testResult');
+  el.classList.add('show');
+  if (checked === 0) {
+    el.innerHTML = '<span class="big">Netter Versuch.</span>Dir wurde der Link nicht ohne Grund geschickt. Scroll nochmal hoch und lies die Symptome.';
+  } else if (checked <= 2) {
+    el.innerHTML = '<span class="big">Ja, du bist gemeint.</span>Schon ' + checked + ' Treffer. Es gibt Hoffnung, aber du musst aufhören.';
+  } else {
+    el.innerHTML = '<span class="big">Akuter Fall.</span>' + checked + ' von 5. Du bist nicht nur gemeint — du bist der Grund warum diese Seite existiert.';
+  }
+}
+</script>
+
+</body>
+</html>
